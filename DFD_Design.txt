@@ -1,0 +1,130 @@
+Hotel Booking System - Data Flow Diagrams (DFD) Design
+
+This document contains the design for Data Flow Diagrams (DFD) for the hotel booking system project.
+Use this to create slides in a PowerPoint presentation.
+
+Slide 1: Title Slide
+- Title: Data Flow Diagrams for Hotel Booking System
+- Subtitle: Designed for Alokprogram Project
+- Author: BLACKBOXAI
+- Date: [Current Date]
+
+Slide 2: Introduction to DFD
+- Data Flow Diagram (DFD) is a graphical representation of the flow of data through an information system.
+- Levels: Level 0 (Context), Level 1 (Overview), Level 2 (Detailed)
+- Symbols:
+  - Rectangle: External Entity
+  - Circle/Oval: Process
+  - Rectangle with rounded corners: Data Store
+  - Arrow: Data Flow
+
+Slide 3: Level 0 DFD (Context Diagram)
+
+ASCII Art Representation:
+
++-------------------+     +-------------------+     +-------------------+
+|     Customer      | --> | Hotel Booking     | <-- |      Admin        |
+|                   |     |     System        |     |                   |
++-------------------+     +-------------------+     +-------------------+
+                              |
+                              | User Data, Booking Data, Room Data, Payment Data
+                              v
++-------------------+     +-------------------+     +-------------------+
+|  User Database    |     |  Room Database    |     | Booking Database  |
++-------------------+     +-------------------+     +-------------------+
+
+Description:
+- External Entities: Customer (interacts with booking interface), Admin (manages system via admin panel)
+- Main Process: Hotel Booking System (handles all operations)
+- Data Stores: User Database (user_cred table: id, name, email, password, etc.), Room Database (rooms table: id, name, price, features, facilities), Booking Database (booking_order table: id, user_id, room_id, checkin, checkout, payment)
+- Data Flows: Login requests, booking requests, payment info, room queries, admin updates
+
+Slide 4: Level 1 DFD - User Processes
+
+ASCII Art Representation:
+
++-------------------+     +-------------------+     +-------------------+
+|     Customer      | --> | 1. Register/Login | --> |  User Database    |
++-------------------+     +-------------------+     +-------------------+
+                              |
+                              v
++-------------------+     +-------------------+     +-------------------+
+| 2. View Rooms     | --> |  Room Database    | --> | 3. Book Room      |
++-------------------+     +-------------------+     +-------------------+
+                              |
+                              v
++-------------------+     +-------------------+     +-------------------+
+| 4. Process Payment| --> | Booking Database  | --> | 5. Send           |
++-------------------+     +-------------------+     +-------------------+
+|                   |     |                    |     | Confirmation      |
++-------------------+     +-------------------+     +-------------------+
+
+Description:
+- Process 1: Register/Login - Handles user registration and authentication using User Database
+- Process 2: View Rooms - Retrieves room listings and details from Room Database
+- Process 3: Book Room - Validates availability and creates booking in Booking Database
+- Process 4: Process Payment - Handles payment processing and updates Booking Database
+- Process 5: Send Confirmation - Sends email confirmation to user
+- Data Flows: User input (credentials, booking details), room data, booking confirmation, payment status
+
+Slide 5: Level 1 DFD - Admin Processes
+
+ASCII Art Representation:
+
++-------------------+     +-------------------+     +-------------------+
+|      Admin        | --> | 6. Admin Login    | --> |  User Database    |
++-------------------+     +-------------------+     +-------------------+
+                              |
+                              v
++-------------------+     +-------------------+     +-------------------+
+| 7. Manage Rooms   | --> |  Room Database    | --> | 8. Manage         |
++-------------------+     +-------------------+     +-------------------+
+|                   |     |                    |     |   Bookings        |
++-------------------+     +-------------------+     +-------------------+
+                              |
+                              v
++-------------------+     +-------------------+     +-------------------+
+| 9. View Analytics | <-- | Booking Database  | <-- | 10. Update        |
++-------------------+     +-------------------+     +-------------------+
+|                   |     |                    |     |   Settings        |
++-------------------+     +-------------------+     +-------------------+
+
+Description:
+- Process 6: Admin Login - Authenticates admin credentials from User Database
+- Process 7: Manage Rooms - CRUD operations on rooms, features, facilities in Room Database
+- Process 8: Manage Bookings - View, update, refund bookings in Booking Database
+- Process 9: View Analytics - Generate reports from Booking Database
+- Process 10: Update Settings - Modify system settings (shutdown, contact info, etc.)
+- Data Flows: Admin commands, updated data, report data, settings changes
+
+Slide 6: Level 2 DFD - Detailed Booking Process
+
+ASCII Art Representation (Focusing on Process 3 from Level 1):
+
++-------------------+     +-------------------+     +-------------------+
+| Booking Request   | --> | 3.1 Check        | --> |  Room Database    |
+|                   |     | Availability     |     |                   |
++-------------------+     +-------------------+     +-------------------+
+                              |
+                              v
++-------------------+     +-------------------+     +-------------------+
+| 3.2 Calculate     | --> |  Booking Database | --> | 3.3 Create        |
+| Payment           |     |                    |     | Booking Entry     |
++-------------------+     +-------------------+     +-------------------+
+
+Description:
+- Process 3.1: Check Availability - Queries Room Database for booked dates
+- Process 3.2: Calculate Payment - Computes total based on nights and price
+- Process 3.3: Create Booking Entry - Inserts new record into Booking Database
+- Data Flows: Check-in/out dates, availability status, payment amount, booking ID
+
+Slide 7: Data Dictionary
+- User Database (user_cred): id (int), name (varchar), email (varchar), address (text), phonenum (varchar), pincode (varchar), dob (date), profile (varchar), password (varchar), token (varchar), is_verified (int), status (int)
+- Room Database (rooms): id (int), name (varchar), price (int), quantity (int), adult (int), children (int), description (text), status (int)
+- Booking Database (booking_order): id (int), user_id (int), room_id (int), check_in (date), check_out (date), arrival (int), refund (int), booking_status (varchar), order_id (varchar), trans_id (varchar), trans_amt (int), trans_status (varchar), trans_resp_msg (varchar), user_name (varchar), user_email (varchar), user_phonenum (varchar)
+- Additional Tables: facilities (id, name, icon), features (id, name), room_features (room_id, features_id), room_facilities (room_id, facilities_id), room_images (id, room_id, image, thumb), settings (id, site_title, site_about, shutdown, contact data), contact_details (id, address, gmap, pn1, pn2, email, fb, insta, tw), team_details (id, name, picture), user_queries (id, name, email, subject, message, date, seen), rating_review (id, booking_id, room_id, user_id, rating, review, seen, date), carousel (id, image), admin_cred (id, admin_name, admin_pass)
+
+Slide 8: Conclusion
+- The DFD accurately represents the data flow in the hotel booking system based on the PHP/MySQL implementation.
+- Level 0 provides overall context, Level 1 breaks down major processes, Level 2 details critical subprocesses.
+- This design ensures secure data handling, proper user authentication, and efficient booking management.
